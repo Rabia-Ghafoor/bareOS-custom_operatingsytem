@@ -1,0 +1,710 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+_sysmem          0x0000000080000000 0x0000000000032000 xr!l
+_writable        0x0000000080031ffc 0x0000000007f00000 aw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+
+.text           0x0000000080000000     0x76b8
+                0x0000000080000000                PROVIDE (text_start = ABSOLUTE (.))
+ *(.text.entry)
+ .text.entry    0x0000000080000000       0x80 .build/kernel/system/bootstrap.o
+                0x0000000080000000                _start
+ *(.text .text.*)
+ .text          0x0000000080000080        0x0 .build/kernel/system/bootstrap.o
+ .text          0x0000000080000080      0x26a .build/kernel/system/create.o
+                0x0000000080000092                wrapper
+                0x000000008000010a                create_thread
+ .text          0x00000000800002ea      0x116 .build/kernel/system/ctxsw.o
+                0x00000000800002ea                _sys_thread_loaded
+                0x00000000800002ee                ctxsw
+                0x00000000800003e8                ctxload
+ .text          0x0000000080000400       0xb6 .build/kernel/system/initialize.o
+                0x0000000080000400                display_kernel_info
+                0x000000008000049c                initialize
+ *fill*         0x00000000800004b6       0x4a 
+ .text          0x0000000080000500      0x170 .build/kernel/system/interrupts.o
+                0x0000000080000500                handle_trap
+                0x0000000080000544                init_interrupts
+                0x0000000080000556                acknowledge_interrupt
+                0x0000000080000560                signum
+                0x0000000080000568                raise_syscall
+                0x000000008000057a                set_interrupt
+                0x0000000080000600                __m_trap_vector
+ .text          0x0000000080000670       0x98 .build/kernel/system/join.o
+                0x0000000080000670                join_thread
+ .text          0x0000000080000708       0xac .build/kernel/system/kill.o
+                0x0000000080000708                kill_thread
+ .text          0x00000000800007b4       0xfe .build/kernel/system/resched.o
+                0x00000000800007b4                resched
+ .text          0x00000000800008b2       0x6a .build/kernel/system/resume.o
+                0x00000000800008b2                resume_thread
+ .text          0x000000008000091c       0x5e .build/kernel/system/start.o
+                0x000000008000095c                supervisor_start
+ .text          0x000000008000097a       0x86 .build/kernel/system/suspend.o
+                0x000000008000097a                suspend_thread
+ .text          0x0000000080000a00       0xf4 .build/kernel/system/thread.o
+                0x0000000080000a00                init_threads
+ .text          0x0000000080000af4       0xe6 .build/kernel/system/traps.o
+                0x0000000080000af4                handle_syscall
+                0x0000000080000b78                delegate_clk
+                0x0000000080000bca                handle_exception
+ .text          0x0000000080000bda       0x9e .build/kernel/device/plic.o
+                0x0000000080000bda                init_plic
+                0x0000000080000c04                handle_plic
+ .text          0x0000000080000c78       0x86 .build/kernel/device/timer.o
+                0x0000000080000c78                init_clk
+                0x0000000080000ca4                handle_clk
+ .text          0x0000000080000cfe      0x250 .build/kernel/device/uart.o
+                0x0000000080000cfe                uart_putc
+                0x0000000080000d44                uart_getc
+                0x0000000080000da6                set_uart_interrupt
+                0x0000000080000e00                uart_handler
+                0x0000000080000e52                init_uart
+ .text          0x0000000080000f4e       0xf4 .build/kernel/app/echo.o
+                0x0000000080000f4e                builtin_echo
+ .text          0x0000000080001042       0x82 .build/kernel/app/hello.o
+                0x0000000080001042                builtin_hello
+ .text          0x00000000800010c4      0x4d8 .build/kernel/app/shell.o
+                0x00000000800013e6                shell
+ .text          0x000000008000159c       0xa2 .build/kernel/lib/barelib.o
+                0x000000008000159c                memset
+                0x00000000800015ec                memcpy
+ .text          0x000000008000163e      0x29c .build/kernel/lib/kprintf.o
+                0x00000000800017cc                kprintf
+ .text          0x00000000800018da     0x1408 .build/kernel/testing/testutils.o
+                0x0000000080001e0a                t__build_result
+                0x0000000080001e68                assert
+                0x0000000080001efe                shutdown
+                0x0000000080001f18                t__reset
+                0x0000000080001f32                t__setup_testsuite
+                0x0000000080001f98                t__mem_snapshot
+                0x000000008000220a                t__mem_reset
+                0x0000000080002620                t__print_results
+                0x0000000080002a44                t__mask_uart
+                0x0000000080002ae0                t__unmask_uart
+                0x0000000080002b06                t__write_timeout
+                0x0000000080002be0                t__initialize_tests
+ .text          0x0000000080002ce2     0x137a .build/kernel/testing/ms3.o
+                0x0000000080003f58                t__ms3
+ .text          0x000000008000405c     0x3308 .build/kernel/testing/wrappers.o
+                0x000000008000405c                __wrap_delegate_clk
+                0x0000000080004150                __wrap_handle_clk
+                0x0000000080004156                __wrap_handle_syscall
+                0x00000000800042a2                t__reset_analytics
+                0x00000000800042ec                __wrap_supervisor_start
+                0x00000000800043c0                __wrap_initialize
+                0x0000000080004480                __wrap_display_kernel_info
+                0x0000000080004542                __wrap_shell
+                0x0000000080004648                __wrap_builtin_hello
+                0x000000008000474e                __wrap_builtin_echo
+                0x0000000080004854                __wrap_create_thread
+                0x0000000080004968                __wrap_kill_thread
+                0x0000000080004a60                __wrap_ctxsw
+                0x0000000080004b58                __wrap_resume_thread
+                0x0000000080004c50                __wrap_suspend_thread
+                0x0000000080004d48                __wrap_join_thread
+                0x0000000080004e40                __wrap_enqueue_thread
+                0x0000000080004f44                __wrap_dequeue_thread
+                0x000000008000503a                __wrap_sleep_thread
+                0x0000000080005132                __wrap_unsleep_thread
+                0x000000008000522a                __wrap_create_sem
+                0x00000000800053a2                __wrap_free_sem
+                0x0000000080005492                __wrap_wait_sem
+                0x0000000080005582                __wrap_post_sem
+                0x0000000080005672                __wrap_init_heap
+                0x0000000080005734                __wrap_malloc
+                0x0000000080005842                __wrap_free
+                0x000000008000592a                __wrap_init_tty
+                0x00000000800059ec                __wrap_tty_getc
+                0x0000000080005acc                __wrap_tty_putc
+                0x0000000080005bbc                __wrap_create
+                0x0000000080005cac                __wrap_open
+                0x0000000080005d9c                __wrap_close
+                0x0000000080005e94                __wrap_setmaskbit_fs
+                0x0000000080005f84                __wrap_clearmaskbit_fs
+                0x0000000080006074                __wrap_getmaskbit_fs
+                0x0000000080006172                __wrap_mkfs
+                0x000000008000624c                __wrap_mount_fs
+                0x0000000080006332                __wrap_umount_fs
+                0x0000000080006418                __wrap_mk_ramdisk
+                0x000000008000652c                __wrap_free_ramdisk
+                0x0000000080006612                __wrap_read_bs
+                0x0000000080006740                __wrap_write_bs
+                0x000000008000686e                __wrap_raise_syscall
+                0x0000000080006968                __wrap_resched
+                0x0000000080006a4a                __wrap_uart_handler
+                0x0000000080006b24                __wrap_set_uart_interrupt
+                0x0000000080006c16                __wrap_read
+                0x0000000080006d36                __wrap_write
+                0x0000000080006e56                __wrap_seek
+                0x0000000080006f7c                __wrap_uart_putc
+                0x0000000080007092                __wrap_uart_getc
+                0x0000000080007190                __wrap_lock_mutex
+                0x000000008000727a                __wrap_release_mutex
+ .text          0x0000000080007364      0x354 .build/kernel/testing/proxy.o
+                0x0000000080007364                enqueue_thread
+                0x0000000080007380                dequeue_thread
+                0x0000000080007396                sleep_thread
+                0x00000000800073b4                unsleep_thread
+                0x00000000800073ca                create_sem
+                0x0000000080007426                free_sem
+                0x000000008000743c                wait_sem
+                0x0000000080007452                post_sem
+                0x0000000080007468                lock_mutex
+                0x000000008000747a                release_mutex
+                0x000000008000748c                init_heap
+                0x000000008000749a                malloc
+                0x00000000800074ae                free
+                0x00000000800074c0                tty_getc
+                0x00000000800074d0                tty_putc
+                0x00000000800074e4                init_tty
+                0x00000000800074f2                bs_stats
+                0x0000000080007526                mk_ramdisk
+                0x0000000080007544                free_ramdisk
+                0x0000000080007554                read_bs
+                0x000000008000757c                write_bs
+                0x00000000800075a4                setmaskbit_fs
+                0x00000000800075b8                clearmaskbit_fs
+                0x00000000800075cc                getmaskbit_fs
+                0x00000000800075e2                mkfs
+                0x00000000800075f0                mount_fs
+                0x0000000080007600                umount_fs
+                0x0000000080007610                create
+                0x0000000080007624                open
+                0x0000000080007638                close
+                0x000000008000764e                read
+                0x0000000080007670                write
+                0x0000000080007692                seek
+                0x00000000800076b8                . = ALIGN (0x4)
+                [!provide]                        PROVIDE (text_end = ABSOLUTE (.))
+
+.rodata         0x0000000080008000      0xa00
+                0x0000000080008000                PROVIDE (data_start = ABSOLUTE (.))
+ *(.srodata .srodata.*)
+ .srodata       0x0000000080008000        0x4 .build/kernel/device/timer.o
+                0x0000000080008000                timer_interval
+ .srodata       0x0000000080008004        0x4 .build/kernel/testing/wrappers.o
+ *(.rodata .rodata.*)
+ .rodata        0x0000000080008008       0x7d .build/kernel/system/initialize.o
+ *fill*         0x0000000080008085        0x3 
+ .rodata        0x0000000080008088        0x1 .build/kernel/system/start.o
+ *fill*         0x0000000080008089        0x7 
+ .rodata        0x0000000080008090        0x4 .build/kernel/app/echo.o
+ *fill*         0x0000000080008094        0x4 
+ .rodata        0x0000000080008098       0x24 .build/kernel/app/hello.o
+ *fill*         0x00000000800080bc        0x4 
+ .rodata        0x00000000800080c0       0x31 .build/kernel/app/shell.o
+ *fill*         0x00000000800080f1        0x7 
+ .rodata        0x00000000800080f8      0x129 .build/kernel/testing/testutils.o
+ *fill*         0x0000000080008221        0x7 
+ .rodata        0x0000000080008228      0x7d8 .build/kernel/testing/ms3.o
+
+.eh_frame       0x0000000080008a00     0x1a6c
+ .eh_frame      0x0000000080008a00       0x90 .build/kernel/system/create.o
+ .eh_frame      0x0000000080008a90       0x50 .build/kernel/system/initialize.o
+                                         0x68 (size before relaxing)
+ .eh_frame      0x0000000080008ae0       0x28 .build/kernel/system/join.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000080008b08       0x28 .build/kernel/system/kill.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000080008b30       0x28 .build/kernel/system/resched.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000080008b58       0x28 .build/kernel/system/resume.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000080008b80       0x48 .build/kernel/system/start.o
+                                         0x60 (size before relaxing)
+ .eh_frame      0x0000000080008bc8       0x28 .build/kernel/system/suspend.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000080008bf0       0x28 .build/kernel/system/thread.o
+                                         0x38 (size before relaxing)
+ .eh_frame      0x0000000080008c18       0xc0 .build/kernel/system/traps.o
+                                         0xd0 (size before relaxing)
+ .eh_frame      0x0000000080008cd8       0x90 .build/kernel/device/plic.o
+                                         0xa8 (size before relaxing)
+ .eh_frame      0x0000000080008d68       0x90 .build/kernel/device/timer.o
+                                         0xa8 (size before relaxing)
+ .eh_frame      0x0000000080008df8       0xb8 .build/kernel/device/uart.o
+                                         0xd0 (size before relaxing)
+ .eh_frame      0x0000000080008eb0       0x30 .build/kernel/app/echo.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000080008ee0       0x28 .build/kernel/app/hello.o
+                                         0x40 (size before relaxing)
+ .eh_frame      0x0000000080008f08       0xe0 .build/kernel/app/shell.o
+                                         0xf8 (size before relaxing)
+ .eh_frame      0x0000000080008fe8       0x48 .build/kernel/lib/barelib.o
+                                         0x60 (size before relaxing)
+ .eh_frame      0x0000000080009030       0x80 .build/kernel/lib/kprintf.o
+                                         0x90 (size before relaxing)
+ .eh_frame      0x00000000800090b0      0x310 .build/kernel/testing/testutils.o
+                                        0x328 (size before relaxing)
+ .eh_frame      0x00000000800093c0      0x300 .build/kernel/testing/ms3.o
+                                        0x310 (size before relaxing)
+ .eh_frame      0x00000000800096c0      0x908 .build/kernel/testing/wrappers.o
+                                        0x920 (size before relaxing)
+ .eh_frame      0x0000000080009fc8      0x4a4 .build/kernel/testing/proxy.o
+                                        0x4b8 (size before relaxing)
+
+.rela.dyn       0x000000008000a470        0x0
+ .rela.text.entry
+                0x000000008000a470        0x0 .build/kernel/system/bootstrap.o
+ .rela.text     0x000000008000a470        0x0 .build/kernel/system/bootstrap.o
+
+.data           0x0000000080032000     0x6020
+                [!provide]                        PROVIDE (_kmap_write_start = ABSOLUTE (.))
+ *(.sdata .sdata.*)
+ .sdata         0x0000000080032000        0x8 .build/kernel/system/traps.o
+                0x0000000080032000                syscall_table
+ .sdata         0x0000000080032008        0x8 .build/kernel/device/timer.o
+                0x0000000080032008                clint_timer_addr
+ .sdata         0x0000000080032010       0x10 .build/kernel/testing/ms3.o
+ *(.data .data.*)
+ .data          0x0000000080032020        0x0 .build/kernel/system/bootstrap.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/create.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/ctxsw.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/initialize.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/interrupts.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/join.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/kill.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/resched.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/resume.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/start.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/suspend.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/thread.o
+ .data          0x0000000080032020        0x0 .build/kernel/system/traps.o
+ .data          0x0000000080032020        0x0 .build/kernel/device/plic.o
+ .data          0x0000000080032020        0x0 .build/kernel/device/timer.o
+ .data          0x0000000080032020        0x0 .build/kernel/device/uart.o
+ .data          0x0000000080032020        0x0 .build/kernel/app/echo.o
+ .data          0x0000000080032020        0x0 .build/kernel/app/hello.o
+ .data          0x0000000080032020        0x0 .build/kernel/app/shell.o
+ .data          0x0000000080032020        0x0 .build/kernel/lib/barelib.o
+ .data          0x0000000080032020        0x0 .build/kernel/lib/kprintf.o
+ .data          0x0000000080032020        0x0 .build/kernel/testing/testutils.o
+ .data          0x0000000080032020     0x6000 .build/kernel/testing/ms3.o
+ .data          0x0000000080038020        0x0 .build/kernel/testing/wrappers.o
+ .data          0x0000000080038020        0x0 .build/kernel/testing/proxy.o
+                [!provide]                        PROVIDE (data_end = ABSOLUTE (.))
+
+.bss            0x0000000080038020     0x1178
+                [!provide]                        PROVIDE (bss_start = ABSOLUTE (.))
+ *(.sbss .sbss.*)
+ .sbss          0x0000000080038020        0x4 .build/kernel/system/create.o
+                0x0000000080038020                current_thread
+ *fill*         0x0000000080038024        0x4 
+ .sbss          0x0000000080038028        0x8 .build/kernel/device/uart.o
+                0x0000000080038028                uart
+ .sbss          0x0000000080038030       0x10 .build/kernel/testing/proxy.o
+                0x0000000080038030                freelist
+                0x0000000080038038                fsd
+ *(.bss .bss.*)
+ .bss           0x0000000080038040        0x0 .build/kernel/system/bootstrap.o
+ .bss           0x0000000080038040      0x280 .build/kernel/system/create.o
+                0x0000000080038040                thread_table
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/ctxsw.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/initialize.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/interrupts.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/join.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/kill.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/resched.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/resume.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/start.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/suspend.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/thread.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/system/traps.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/device/plic.o
+ .bss           0x00000000800382c0        0x0 .build/kernel/device/timer.o
+ .bss           0x00000000800382c0        0x1 .build/kernel/device/uart.o
+ .bss           0x00000000800382c1        0x0 .build/kernel/app/echo.o
+ .bss           0x00000000800382c1        0x0 .build/kernel/app/hello.o
+ .bss           0x00000000800382c1        0x0 .build/kernel/app/shell.o
+ .bss           0x00000000800382c1        0x0 .build/kernel/lib/barelib.o
+ .bss           0x00000000800382c1        0x0 .build/kernel/lib/kprintf.o
+ *fill*         0x00000000800382c1        0x7 
+ .bss           0x00000000800382c8      0x838 .build/kernel/testing/testutils.o
+ .bss           0x0000000080038b00       0x24 .build/kernel/testing/ms3.o
+ *fill*         0x0000000080038b24        0x4 
+ .bss           0x0000000080038b28      0x52c .build/kernel/testing/wrappers.o
+                0x0000000080038b28                t__analytics
+ *fill*         0x0000000080039054        0x4 
+ .bss           0x0000000080039058      0x140 .build/kernel/testing/proxy.o
+                0x0000000080039058                queue_table
+                0x0000000080039148                ready_list
+                0x0000000080039158                sleep_list
+                0x0000000080039168                sem_table
+                0x0000000080039168                tty_in
+                0x0000000080039180                tty_out
+                0x0000000080039198                oft
+                [!provide]                        PROVIDE (bss_end = ABSOLUTE (.))
+                0x0000000080041198                . = (. + 0x8000)
+                0x0000000080041198                PROVIDE (_kmap_kstack_top = ABSOLUTE (.))
+                0x0000000080042198                . = (. + 0x1000)
+                0x0000000080008800                PROVIDE (_kmap_global_ptr = (data_start + 0x800))
+                0x0000000080042198                PROVIDE (mem_start = ABSOLUTE (.))
+                0x0000000087f31ffb                PROVIDE (mem_end = ((ORIGIN (_writable) + LENGTH (_writable)) - 0x1))
+LOAD .build/kernel/system/bootstrap.o
+LOAD .build/kernel/system/create.o
+LOAD .build/kernel/system/ctxsw.o
+LOAD .build/kernel/system/initialize.o
+LOAD .build/kernel/system/interrupts.o
+LOAD .build/kernel/system/join.o
+LOAD .build/kernel/system/kill.o
+LOAD .build/kernel/system/resched.o
+LOAD .build/kernel/system/resume.o
+LOAD .build/kernel/system/start.o
+LOAD .build/kernel/system/suspend.o
+LOAD .build/kernel/system/thread.o
+LOAD .build/kernel/system/traps.o
+LOAD .build/kernel/device/plic.o
+LOAD .build/kernel/device/timer.o
+LOAD .build/kernel/device/uart.o
+LOAD .build/kernel/app/echo.o
+LOAD .build/kernel/app/hello.o
+LOAD .build/kernel/app/shell.o
+LOAD .build/kernel/lib/barelib.o
+LOAD .build/kernel/lib/kprintf.o
+LOAD .build/kernel/testing/testutils.o
+LOAD .build/kernel/testing/ms3.o
+LOAD .build/kernel/testing/wrappers.o
+LOAD .build/kernel/testing/proxy.o
+OUTPUT(.build/tests.img elf64-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x41
+ .riscv.attributes
+                0x0000000000000000       0x3f .build/kernel/system/bootstrap.o
+ .riscv.attributes
+                0x000000000000003f       0x41 .build/kernel/system/create.o
+ .riscv.attributes
+                0x0000000000000080       0x3f .build/kernel/system/ctxsw.o
+ .riscv.attributes
+                0x00000000000000bf       0x3d .build/kernel/system/initialize.o
+ .riscv.attributes
+                0x00000000000000fc       0x3f .build/kernel/system/interrupts.o
+ .riscv.attributes
+                0x000000000000013b       0x3d .build/kernel/system/join.o
+ .riscv.attributes
+                0x0000000000000178       0x3d .build/kernel/system/kill.o
+ .riscv.attributes
+                0x00000000000001b5       0x3d .build/kernel/system/resched.o
+ .riscv.attributes
+                0x00000000000001f2       0x3d .build/kernel/system/resume.o
+ .riscv.attributes
+                0x000000000000022f       0x3d .build/kernel/system/start.o
+ .riscv.attributes
+                0x000000000000026c       0x3d .build/kernel/system/suspend.o
+ .riscv.attributes
+                0x00000000000002a9       0x3d .build/kernel/system/thread.o
+ .riscv.attributes
+                0x00000000000002e6       0x41 .build/kernel/system/traps.o
+ .riscv.attributes
+                0x0000000000000327       0x41 .build/kernel/device/plic.o
+ .riscv.attributes
+                0x0000000000000368       0x41 .build/kernel/device/timer.o
+ .riscv.attributes
+                0x00000000000003a9       0x3d .build/kernel/device/uart.o
+ .riscv.attributes
+                0x00000000000003e6       0x3d .build/kernel/app/echo.o
+ .riscv.attributes
+                0x0000000000000423       0x3d .build/kernel/app/hello.o
+ .riscv.attributes
+                0x0000000000000460       0x3d .build/kernel/app/shell.o
+ .riscv.attributes
+                0x000000000000049d       0x3d .build/kernel/lib/barelib.o
+ .riscv.attributes
+                0x00000000000004da       0x3d .build/kernel/lib/kprintf.o
+ .riscv.attributes
+                0x0000000000000517       0x3d .build/kernel/testing/testutils.o
+ .riscv.attributes
+                0x0000000000000554       0x3d .build/kernel/testing/ms3.o
+ .riscv.attributes
+                0x0000000000000591       0x41 .build/kernel/testing/wrappers.o
+ .riscv.attributes
+                0x00000000000005d2       0x3d .build/kernel/testing/proxy.o
+
+.comment        0x0000000000000000        0xf
+ .comment       0x0000000000000000        0xf .build/kernel/system/create.o
+                                         0x10 (size before relaxing)
+ .comment       0x000000000000000f       0x10 .build/kernel/system/initialize.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/join.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/kill.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/resched.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/resume.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/start.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/suspend.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/thread.o
+ .comment       0x000000000000000f       0x10 .build/kernel/system/traps.o
+ .comment       0x000000000000000f       0x10 .build/kernel/device/plic.o
+ .comment       0x000000000000000f       0x10 .build/kernel/device/timer.o
+ .comment       0x000000000000000f       0x10 .build/kernel/device/uart.o
+ .comment       0x000000000000000f       0x10 .build/kernel/app/echo.o
+ .comment       0x000000000000000f       0x10 .build/kernel/app/hello.o
+ .comment       0x000000000000000f       0x10 .build/kernel/app/shell.o
+ .comment       0x000000000000000f       0x10 .build/kernel/lib/barelib.o
+ .comment       0x000000000000000f       0x10 .build/kernel/lib/kprintf.o
+ .comment       0x000000000000000f       0x10 .build/kernel/testing/testutils.o
+ .comment       0x000000000000000f       0x10 .build/kernel/testing/ms3.o
+ .comment       0x000000000000000f       0x10 .build/kernel/testing/wrappers.o
+ .comment       0x000000000000000f       0x10 .build/kernel/testing/proxy.o
+
+.note.GNU-stack
+                0x0000000000000000        0x0
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/create.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/initialize.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/join.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/kill.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/resched.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/resume.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/start.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/suspend.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/thread.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/system/traps.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/device/plic.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/device/timer.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/device/uart.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/app/echo.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/app/hello.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/app/shell.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/lib/barelib.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/lib/kprintf.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/testing/testutils.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/testing/ms3.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/testing/wrappers.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 .build/kernel/testing/proxy.o
+
+.debug_line     0x0000000000000000     0x5835
+ .debug_line    0x0000000000000000       0xe7 .build/kernel/system/bootstrap.o
+ .debug_line    0x00000000000000e7      0x2a6 .build/kernel/system/create.o
+ .debug_line    0x000000000000038d      0x1df .build/kernel/system/ctxsw.o
+ .debug_line    0x000000000000056c       0xbb .build/kernel/system/initialize.o
+ .debug_line    0x0000000000000627      0x14c .build/kernel/system/interrupts.o
+ .debug_line    0x0000000000000773       0xc3 .build/kernel/system/join.o
+ .debug_line    0x0000000000000836       0xe7 .build/kernel/system/kill.o
+ .debug_line    0x000000000000091d       0xf0 .build/kernel/system/resched.o
+ .debug_line    0x0000000000000a0d       0xab .build/kernel/system/resume.o
+ .debug_line    0x0000000000000ab8       0xa7 .build/kernel/system/start.o
+ .debug_line    0x0000000000000b5f       0xbf .build/kernel/system/suspend.o
+ .debug_line    0x0000000000000c1e       0xd8 .build/kernel/system/thread.o
+ .debug_line    0x0000000000000cf6       0xd6 .build/kernel/system/traps.o
+ .debug_line    0x0000000000000dcc       0xb6 .build/kernel/device/plic.o
+ .debug_line    0x0000000000000e82       0xa1 .build/kernel/device/timer.o
+ .debug_line    0x0000000000000f23      0x269 .build/kernel/device/uart.o
+ .debug_line    0x000000000000118c      0x11a .build/kernel/app/echo.o
+ .debug_line    0x00000000000012a6       0xd4 .build/kernel/app/hello.o
+ .debug_line    0x000000000000137a      0x497 .build/kernel/app/shell.o
+ .debug_line    0x0000000000001811       0xf2 .build/kernel/lib/barelib.o
+ .debug_line    0x0000000000001903      0x2a6 .build/kernel/lib/kprintf.o
+ .debug_line    0x0000000000001ba9     0x1074 .build/kernel/testing/testutils.o
+ .debug_line    0x0000000000002c1d      0x99b .build/kernel/testing/ms3.o
+ .debug_line    0x00000000000035b8     0x1f0f .build/kernel/testing/wrappers.o
+ .debug_line    0x00000000000054c7      0x36e .build/kernel/testing/proxy.o
+
+.debug_info     0x0000000000000000     0x54d2
+ .debug_info    0x0000000000000000       0x2e .build/kernel/system/bootstrap.o
+ .debug_info    0x000000000000002e      0x283 .build/kernel/system/create.o
+ .debug_info    0x00000000000002b1       0x2e .build/kernel/system/ctxsw.o
+ .debug_info    0x00000000000002df       0xf7 .build/kernel/system/initialize.o
+ .debug_info    0x00000000000003d6       0x2e .build/kernel/system/interrupts.o
+ .debug_info    0x0000000000000404      0x156 .build/kernel/system/join.o
+ .debug_info    0x000000000000055a      0x166 .build/kernel/system/kill.o
+ .debug_info    0x00000000000006c0      0x170 .build/kernel/system/resched.o
+ .debug_info    0x0000000000000830      0x147 .build/kernel/system/resume.o
+ .debug_info    0x0000000000000977      0x13f .build/kernel/system/start.o
+ .debug_info    0x0000000000000ab6      0x147 .build/kernel/system/suspend.o
+ .debug_info    0x0000000000000bfd      0x155 .build/kernel/system/thread.o
+ .debug_info    0x0000000000000d52      0x133 .build/kernel/system/traps.o
+ .debug_info    0x0000000000000e85       0xe5 .build/kernel/device/plic.o
+ .debug_info    0x0000000000000f6a      0x114 .build/kernel/device/timer.o
+ .debug_info    0x000000000000107e      0x1bf .build/kernel/device/uart.o
+ .debug_info    0x000000000000123d      0x12a .build/kernel/app/echo.o
+ .debug_info    0x0000000000001367       0xc7 .build/kernel/app/hello.o
+ .debug_info    0x000000000000142e      0x3fa .build/kernel/app/shell.o
+ .debug_info    0x0000000000001828       0xcd .build/kernel/lib/barelib.o
+ .debug_info    0x00000000000018f5      0x202 .build/kernel/lib/kprintf.o
+ .debug_info    0x0000000000001af7      0xf2a .build/kernel/testing/testutils.o
+ .debug_info    0x0000000000002a21      0x7a9 .build/kernel/testing/ms3.o
+ .debug_info    0x00000000000031ca     0x188c .build/kernel/testing/wrappers.o
+ .debug_info    0x0000000000004a56      0xa7c .build/kernel/testing/proxy.o
+
+.debug_abbrev   0x0000000000000000     0x1ad1
+ .debug_abbrev  0x0000000000000000       0x14 .build/kernel/system/bootstrap.o
+ .debug_abbrev  0x0000000000000014      0x176 .build/kernel/system/create.o
+ .debug_abbrev  0x000000000000018a       0x14 .build/kernel/system/ctxsw.o
+ .debug_abbrev  0x000000000000019e       0xae .build/kernel/system/initialize.o
+ .debug_abbrev  0x000000000000024c       0x14 .build/kernel/system/interrupts.o
+ .debug_abbrev  0x0000000000000260       0xe1 .build/kernel/system/join.o
+ .debug_abbrev  0x0000000000000341       0xea .build/kernel/system/kill.o
+ .debug_abbrev  0x000000000000042b       0xea .build/kernel/system/resched.o
+ .debug_abbrev  0x0000000000000515       0xd0 .build/kernel/system/resume.o
+ .debug_abbrev  0x00000000000005e5       0xbf .build/kernel/system/start.o
+ .debug_abbrev  0x00000000000006a4       0xd0 .build/kernel/system/suspend.o
+ .debug_abbrev  0x0000000000000774       0xb9 .build/kernel/system/thread.o
+ .debug_abbrev  0x000000000000082d       0xeb .build/kernel/system/traps.o
+ .debug_abbrev  0x0000000000000918       0xba .build/kernel/device/plic.o
+ .debug_abbrev  0x00000000000009d2       0xb1 .build/kernel/device/timer.o
+ .debug_abbrev  0x0000000000000a83       0xf9 .build/kernel/device/uart.o
+ .debug_abbrev  0x0000000000000b7c       0xeb .build/kernel/app/echo.o
+ .debug_abbrev  0x0000000000000c67       0x99 .build/kernel/app/hello.o
+ .debug_abbrev  0x0000000000000d00      0x1b5 .build/kernel/app/shell.o
+ .debug_abbrev  0x0000000000000eb5       0x7e .build/kernel/lib/barelib.o
+ .debug_abbrev  0x0000000000000f33      0x11e .build/kernel/lib/kprintf.o
+ .debug_abbrev  0x0000000000001051      0x373 .build/kernel/testing/testutils.o
+ .debug_abbrev  0x00000000000013c4      0x238 .build/kernel/testing/ms3.o
+ .debug_abbrev  0x00000000000015fc      0x30e .build/kernel/testing/wrappers.o
+ .debug_abbrev  0x000000000000190a      0x1c7 .build/kernel/testing/proxy.o
+
+.debug_aranges  0x0000000000000000      0x4b0
+ .debug_aranges
+                0x0000000000000000       0x30 .build/kernel/system/bootstrap.o
+ .debug_aranges
+                0x0000000000000030       0x30 .build/kernel/system/create.o
+ .debug_aranges
+                0x0000000000000060       0x30 .build/kernel/system/ctxsw.o
+ .debug_aranges
+                0x0000000000000090       0x30 .build/kernel/system/initialize.o
+ .debug_aranges
+                0x00000000000000c0       0x30 .build/kernel/system/interrupts.o
+ .debug_aranges
+                0x00000000000000f0       0x30 .build/kernel/system/join.o
+ .debug_aranges
+                0x0000000000000120       0x30 .build/kernel/system/kill.o
+ .debug_aranges
+                0x0000000000000150       0x30 .build/kernel/system/resched.o
+ .debug_aranges
+                0x0000000000000180       0x30 .build/kernel/system/resume.o
+ .debug_aranges
+                0x00000000000001b0       0x30 .build/kernel/system/start.o
+ .debug_aranges
+                0x00000000000001e0       0x30 .build/kernel/system/suspend.o
+ .debug_aranges
+                0x0000000000000210       0x30 .build/kernel/system/thread.o
+ .debug_aranges
+                0x0000000000000240       0x30 .build/kernel/system/traps.o
+ .debug_aranges
+                0x0000000000000270       0x30 .build/kernel/device/plic.o
+ .debug_aranges
+                0x00000000000002a0       0x30 .build/kernel/device/timer.o
+ .debug_aranges
+                0x00000000000002d0       0x30 .build/kernel/device/uart.o
+ .debug_aranges
+                0x0000000000000300       0x30 .build/kernel/app/echo.o
+ .debug_aranges
+                0x0000000000000330       0x30 .build/kernel/app/hello.o
+ .debug_aranges
+                0x0000000000000360       0x30 .build/kernel/app/shell.o
+ .debug_aranges
+                0x0000000000000390       0x30 .build/kernel/lib/barelib.o
+ .debug_aranges
+                0x00000000000003c0       0x30 .build/kernel/lib/kprintf.o
+ .debug_aranges
+                0x00000000000003f0       0x30 .build/kernel/testing/testutils.o
+ .debug_aranges
+                0x0000000000000420       0x30 .build/kernel/testing/ms3.o
+ .debug_aranges
+                0x0000000000000450       0x30 .build/kernel/testing/wrappers.o
+ .debug_aranges
+                0x0000000000000480       0x30 .build/kernel/testing/proxy.o
+
+.debug_str      0x0000000000000000     0x102d
+ .debug_str     0x0000000000000000     0x102d .build/kernel/system/bootstrap.o
+                                         0x45 (size before relaxing)
+ .debug_str     0x000000000000102d      0x19e .build/kernel/system/create.o
+ .debug_str     0x000000000000102d       0x41 .build/kernel/system/ctxsw.o
+ .debug_str     0x000000000000102d      0x147 .build/kernel/system/initialize.o
+ .debug_str     0x000000000000102d       0x46 .build/kernel/system/interrupts.o
+ .debug_str     0x000000000000102d      0x154 .build/kernel/system/join.o
+ .debug_str     0x000000000000102d      0x154 .build/kernel/system/kill.o
+ .debug_str     0x000000000000102d      0x14d .build/kernel/system/resched.o
+ .debug_str     0x000000000000102d      0x156 .build/kernel/system/resume.o
+ .debug_str     0x000000000000102d      0x157 .build/kernel/system/start.o
+ .debug_str     0x000000000000102d      0x157 .build/kernel/system/suspend.o
+ .debug_str     0x000000000000102d      0x159 .build/kernel/system/thread.o
+ .debug_str     0x000000000000102d      0x156 .build/kernel/system/traps.o
+ .debug_str     0x000000000000102d      0x12f .build/kernel/device/plic.o
+ .debug_str     0x000000000000102d      0x147 .build/kernel/device/timer.o
+ .debug_str     0x000000000000102d      0x16d .build/kernel/device/uart.o
+ .debug_str     0x000000000000102d      0x108 .build/kernel/app/echo.o
+ .debug_str     0x000000000000102d       0xf4 .build/kernel/app/hello.o
+ .debug_str     0x000000000000102d      0x1cc .build/kernel/app/shell.o
+ .debug_str     0x000000000000102d       0x8f .build/kernel/lib/barelib.o
+ .debug_str     0x000000000000102d      0x12a .build/kernel/lib/kprintf.o
+ .debug_str     0x000000000000102d      0x582 .build/kernel/testing/testutils.o
+ .debug_str     0x000000000000102d      0x36e .build/kernel/testing/ms3.o
+ .debug_str     0x000000000000102d      0x965 .build/kernel/testing/wrappers.o
+ .debug_str     0x000000000000102d      0x3b2 .build/kernel/testing/proxy.o
+
+.debug_line_str
+                0x0000000000000000      0x29d
+ .debug_line_str
+                0x0000000000000000      0x29d .build/kernel/system/create.o
+                                         0x97 (size before relaxing)
+ .debug_line_str
+                0x000000000000029d       0xb0 .build/kernel/system/initialize.o
+ .debug_line_str
+                0x000000000000029d       0x9b .build/kernel/system/join.o
+ .debug_line_str
+                0x000000000000029d       0x9b .build/kernel/system/kill.o
+ .debug_line_str
+                0x000000000000029d       0x9a .build/kernel/system/resched.o
+ .debug_line_str
+                0x000000000000029d       0xa1 .build/kernel/system/resume.o
+ .debug_line_str
+                0x000000000000029d       0x9e .build/kernel/system/start.o
+ .debug_line_str
+                0x000000000000029d       0xa4 .build/kernel/system/suspend.o
+ .debug_line_str
+                0x000000000000029d       0x97 .build/kernel/system/thread.o
+ .debug_line_str
+                0x000000000000029d       0x94 .build/kernel/system/traps.o
+ .debug_line_str
+                0x000000000000029d       0x95 .build/kernel/device/plic.o
+ .debug_line_str
+                0x000000000000029d       0xa2 .build/kernel/device/timer.o
+ .debug_line_str
+                0x000000000000029d       0x88 .build/kernel/device/uart.o
+ .debug_line_str
+                0x000000000000029d       0x8b .build/kernel/app/echo.o
+ .debug_line_str
+                0x000000000000029d       0x8e .build/kernel/app/hello.o
+ .debug_line_str
+                0x000000000000029d       0x97 .build/kernel/app/shell.o
+ .debug_line_str
+                0x000000000000029d       0x72 .build/kernel/lib/barelib.o
+ .debug_line_str
+                0x000000000000029d       0x94 .build/kernel/lib/kprintf.o
+ .debug_line_str
+                0x000000000000029d       0xb4 .build/kernel/testing/testutils.o
+ .debug_line_str
+                0x000000000000029d       0x9a .build/kernel/testing/ms3.o
+ .debug_line_str
+                0x000000000000029d       0xa8 .build/kernel/testing/wrappers.o
+ .debug_line_str
+                0x000000000000029d       0x95 .build/kernel/testing/proxy.o
